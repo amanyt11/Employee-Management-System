@@ -1,0 +1,154 @@
+/* stylelint-disable-next-line at-rule-no-unknown */
+@tailwind base;
+/* stylelint-disable-next-line at-rule-no-unknown */
+@tailwind components;
+/* stylelint-disable-next-line at-rule-no-unknown */
+@tailwind utilities;
+
+/* Import futuristic fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 15% 6%;
+    --foreground: 210 40% 98%;
+    --primary: 192 100% 50%;
+    --primary-foreground: 220 15% 6%;
+    --secondary: 280 100% 50%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 317 100% 50%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 192 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-foreground;
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-900/50;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neon-blue/50 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-neon-blue/70;
+  }
+}
+
+@layer components {
+  /* Glassmorphism effect */
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  }
+  
+  .glass-strong {
+    @apply bg-white/10 backdrop-blur-lg border border-white/20;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.5);
+  }
+  
+  .glass-subtle {
+    @apply bg-white/[0.02] backdrop-blur-sm border border-white/5;
+    box-shadow: 0 4px 16px 0 rgba(31, 38, 135, 0.2);
+  }
+  
+  /* Neon text effects */
+  .neon-text {
+    @apply text-neon-blue animate-neon-pulse;
+  }
+  
+  .neon-text-cyan {
+    @apply text-neon-cyan animate-neon-pulse;
+  }
+  
+  .neon-text-purple {
+    @apply text-neon-purple animate-neon-pulse;
+  }
+  
+  .neon-text-pink {
+    @apply text-neon-pink animate-neon-pulse;
+  }
+  
+  .neon-text-green {
+    @apply text-neon-green animate-neon-pulse;
+  }
+  
+  /* Neon borders and glows */
+  .neon-border {
+    @apply border border-neon-blue shadow-neon;
+  }
+  
+  .neon-border-strong {
+    @apply border-2 border-neon-blue shadow-neon-strong;
+  }
+  
+  .glow-blue {
+    @apply shadow-[0_0_20px_rgba(0,217,255,0.5)];
+  }
+  
+  .glow-purple {
+    @apply shadow-[0_0_20px_rgba(184,0,255,0.5)];
+  }
+  
+  .glow-pink {
+    @apply shadow-[0_0_20px_rgba(255,0,128,0.5)];
+  }
+  
+  .glow-green {
+    @apply shadow-[0_0_20px_rgba(0,255,159,0.5)];
+  }
+  
+  /* Button variants */
+  .btn-neon {
+    @apply px-6 py-3 rounded-xl glass border-2 border-neon-blue text-neon-blue font-semibold;
+    @apply transition-all duration-300 hover:bg-neon-blue/10 hover:shadow-neon-strong;
+    @apply active:scale-95;
+  }
+  
+  .btn-ghost {
+    @apply px-6 py-3 rounded-xl bg-transparent border border-white/20 text-white/80;
+    @apply transition-all duration-300 hover:bg-white/5 hover:text-white hover:border-white/30;
+    @apply active:scale-95;
+  }
+  
+  .btn-solid {
+    @apply px-6 py-3 rounded-xl bg-neon-blue text-slate-900 font-semibold;
+    @apply transition-all duration-300 hover:bg-neon-cyan hover:shadow-glow;
+    @apply active:scale-95;
+  }
+
+  /* Input variants */
+  .input-glass {
+    @apply glass rounded-xl px-4 py-3 text-white placeholder-white/50 border border-white/10;
+    @apply focus:border-neon-blue focus:glow-blue focus:outline-none;
+    @apply transition-all duration-300;
+  }
+
+  /* Text gradients */
+  .text-gradient {
+    @apply bg-gradient-to-r from-neon-blue via-neon-purple to-neon-cyan bg-clip-text text-transparent;
+  }
+}
